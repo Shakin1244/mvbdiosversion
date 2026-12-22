@@ -1,0 +1,63 @@
+name: MVBDMiniApp
+
+options:
+  bundleIdPrefix: com.mvbd
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"            # iPhone only
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  MVBDMiniApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+    settings:
+      base:
+        # CHANGE THIS to your own unique ID (must match App Store Connect + codemagic.yaml).
+        PRODUCT_BUNDLE_IDENTIFIER: com.mvbd.miniapp
+        PRODUCT_NAME: MVBDMiniApp
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Info.plist
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: MVBD Mini App
+        CFBundleName: MVBD Mini App
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Allow camera access so you can take photos to upload on MVBD.
+        NSPhotoLibraryUsageDescription: Allow photo access so you can choose files to upload on MVBD.
+        NSMicrophoneUsageDescription: Allow microphone access if a page on MVBD needs it.
+
+schemes:
+  MVBDMiniApp:
+    build:
+      targets:
+        MVBDMiniApp: all
+    run:
+      config: Debug
+    archive:
+      config: Release
